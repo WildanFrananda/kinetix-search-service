@@ -40,7 +40,7 @@ RUN go build -trimpath -ldflags="-s -w" -o /out/searchd ./cmd/searchd \
     && go build -trimpath -ldflags="-s -w" -o /out/reindex ./cmd/reindex \
     && go build -trimpath -ldflags="-s -w" -o /out/migrate ./cmd/migrate
 
-FROM debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 AS final
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS final
 
 # curl is here for the compose healthcheck, which probes /health/ready over HTTP. ca-certificates
 # is here because every outbound call this service makes is TLS.
