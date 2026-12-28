@@ -22,6 +22,7 @@ func TestAProductBecomesADocument(t *testing.T) {
 		MerchantPrincipalId: "shop-1",
 		Title:               "Sepatu kulit",
 		Description:         "Leather shoes",
+		ImageUrl:            "https://cdn.kinetix.test/shoe-1.webp",
 		Price:               &commonv1.Money{AmountMinor: 75_000_000, Currency: "IDR"},
 		CategorySlug:        "sepatu",
 		CategoryName:        "Sepatu",
@@ -31,6 +32,7 @@ func TestAProductBecomesADocument(t *testing.T) {
 
 	require.Equal(t, "SHOE-1", doc.ID.String())
 	require.Equal(t, "shop-1", doc.MerchantID.String())
+	require.Equal(t, "https://cdn.kinetix.test/shoe-1.webp", doc.ImageURL)
 	require.Equal(t, int64(75_000_000), doc.PriceMinor)
 	require.Equal(t, "IDR", doc.Currency)
 	require.Equal(t, []string{"sepatu"}, doc.Categories)

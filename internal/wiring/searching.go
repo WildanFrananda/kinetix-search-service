@@ -21,7 +21,7 @@ type finderParams struct {
 func provideProductFinder(p finderParams) *querying.Finder[search.ProductDoc] {
 	return querying.NewFinder(
 		search.Products,
-		typesense.NewSearcher(p.Engine, search.Products, typesense.DecodeProduct),
+		typesense.NewProductSearcher(p.Engine),
 		p.Checkpoint,
 		p.Clock,
 		p.Config.StaleAfter,

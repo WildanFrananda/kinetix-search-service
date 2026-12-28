@@ -8,15 +8,17 @@ import (
 )
 
 type productHit struct {
-	ID          string   `json:"id"`
-	MerchantID  string   `json:"merchant_id"`
-	Title       string   `json:"title"`
-	Description string   `json:"description,omitempty"`
-	Categories  []string `json:"categories,omitempty"`
-	PriceMinor  int64    `json:"price_minor"`
-	Currency    string   `json:"currency"`
-	UpdatedAtMS int64    `json:"updated_at_ms"`
-	Score       float64  `json:"score"`
+	ID                string   `json:"id"`
+	MerchantID        string   `json:"merchant_id"`
+	MerchantStoreName string   `json:"merchant_store_name,omitempty"`
+	Title             string   `json:"title"`
+	Description       string   `json:"description,omitempty"`
+	ImageURL          string   `json:"image_url,omitempty"`
+	Categories        []string `json:"categories,omitempty"`
+	PriceMinor        int64    `json:"price_minor"`
+	Currency          string   `json:"currency"`
+	UpdatedAtMS       int64    `json:"updated_at_ms"`
+	Score             float64  `json:"score"`
 }
 
 type facetValue struct {
@@ -50,15 +52,17 @@ func toSearchResponse(results search.Results[search.ProductDoc]) searchResponse 
 
 	for _, h := range results.Hits {
 		hits = append(hits, productHit{
-			ID:          h.Doc.ID.String(),
-			MerchantID:  h.Doc.MerchantID.String(),
-			Title:       h.Doc.Title,
-			Description: h.Doc.Description,
-			Categories:  h.Doc.Categories,
-			PriceMinor:  h.Doc.PriceMinor,
-			Currency:    h.Doc.Currency,
-			UpdatedAtMS: h.Doc.UpdatedAt.UnixMilli(),
-			Score:       h.Score,
+			ID:                h.Doc.ID.String(),
+			MerchantID:        h.Doc.MerchantID.String(),
+			MerchantStoreName: h.Doc.MerchantStoreName,
+			Title:             h.Doc.Title,
+			Description:       h.Doc.Description,
+			ImageURL:          h.Doc.ImageURL,
+			Categories:        h.Doc.Categories,
+			PriceMinor:        h.Doc.PriceMinor,
+			Currency:          h.Doc.Currency,
+			UpdatedAtMS:       h.Doc.UpdatedAt.UnixMilli(),
+			Score:             h.Score,
 		})
 	}
 

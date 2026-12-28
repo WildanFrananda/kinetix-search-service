@@ -11,14 +11,16 @@ const (
 )
 
 type ProductDoc struct {
-	ID          ProductID
-	MerchantID  MerchantID
-	Title       string
-	Description string
-	Categories  []string
-	PriceMinor  int64
-	Currency    string
-	UpdatedAt   time.Time
+	ID                ProductID
+	MerchantID        MerchantID
+	MerchantStoreName string
+	Title             string
+	Description       string
+	ImageURL          string
+	Categories        []string
+	PriceMinor        int64
+	Currency          string
+	UpdatedAt         time.Time
 }
 
 type MerchantDoc struct {

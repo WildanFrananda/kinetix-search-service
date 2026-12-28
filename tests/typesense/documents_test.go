@@ -36,6 +36,7 @@ func TestProductSurvivesARoundTrip(t *testing.T) {
 		MerchantID:  merchant,
 		Title:       "Sepatu kulit",
 		Description: "Leather shoes, handmade",
+		ImageURL:    "https://cdn.kinetix.test/sepatu.webp",
 		Categories:  []string{"sepatu", "kulit"},
 		PriceMinor:  24_999_00,
 		Currency:    "IDR",

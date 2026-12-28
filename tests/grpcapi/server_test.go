@@ -102,6 +102,7 @@ func TestRankingProfilesMapAcross(t *testing.T) {
 		searchv1.RankingProfile_RANKING_PROFILE_RELEVANCE:   search.RankByRelevance,
 		searchv1.RankingProfile_RANKING_PROFILE_NEWEST:      search.RankByNewest,
 		searchv1.RankingProfile_RANKING_PROFILE_PRICE_ASC:   search.RankByPriceAsc,
+		searchv1.RankingProfile_RANKING_PROFILE_PRICE_DESC:  search.RankByPriceDesc,
 	}
 
 	for wire, want := range cases {
@@ -192,11 +193,13 @@ func TestAHitCarriesTheSharedMoneyType(t *testing.T) {
 		Hits: []search.Hit[search.ProductDoc]{{
 			Score: 7,
 			Doc: search.ProductDoc{
-				ID:         productID(t, "p-1"),
-				Title:      "Sepatu",
-				PriceMinor: 75_000_000,
-				Currency:   "IDR",
-				UpdatedAt:  noon,
+				ID:                productID(t, "p-1"),
+				MerchantStoreName: "Toko Sepatu",
+				Title:             "Sepatu",
+				ImageURL:          "https://cdn.kinetix.test/p-1.webp",
+				PriceMinor:        75_000_000,
+				Currency:          "IDR",
+				UpdatedAt:         noon,
 			},
 		}},
 	}
@@ -209,6 +212,8 @@ func TestAHitCarriesTheSharedMoneyType(t *testing.T) {
 	require.Equal(t, "p-1", hit.GetSku())
 	require.Equal(t, int64(75_000_000), hit.GetPrice().GetAmountMinor())
 	require.Equal(t, "IDR", hit.GetPrice().GetCurrency())
+	require.Equal(t, "https://cdn.kinetix.test/p-1.webp", hit.GetImageUrl())
+	require.Equal(t, "Toko Sepatu", hit.GetMerchantStoreName())
 	require.Equal(t, noon, hit.GetUpdatedAt().AsTime().UTC())
 }
 

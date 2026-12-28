@@ -1318,6 +1318,142 @@ func (x *OrdersChangedSinceResponse) GetHasMore() bool {
 	return false
 }
 
+type GetOrderCallContextRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OrderNumber   string                 `protobuf:"bytes,1,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetOrderCallContextRequest) Reset() {
+	*x = GetOrderCallContextRequest{}
+	mi := &file_order_v1_order_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetOrderCallContextRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetOrderCallContextRequest) ProtoMessage() {}
+
+func (x *GetOrderCallContextRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_order_v1_order_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetOrderCallContextRequest.ProtoReflect.Descriptor instead.
+func (*GetOrderCallContextRequest) Descriptor() ([]byte, []int) {
+	return file_order_v1_order_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetOrderCallContextRequest) GetOrderNumber() string {
+	if x != nil {
+		return x.OrderNumber
+	}
+	return ""
+}
+
+type GetOrderCallContextResponse struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Found               bool                   `protobuf:"varint,1,opt,name=found,proto3" json:"found,omitempty"`
+	OrderId             string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	OrderNumber         string                 `protobuf:"bytes,3,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
+	Status              v1.OrderStatus         `protobuf:"varint,4,opt,name=status,proto3,enum=common.v1.OrderStatus" json:"status,omitempty"`
+	CustomerPrincipalId string                 `protobuf:"bytes,5,opt,name=customer_principal_id,json=customerPrincipalId,proto3" json:"customer_principal_id,omitempty"`
+	MerchantPrincipalId string                 `protobuf:"bytes,6,opt,name=merchant_principal_id,json=merchantPrincipalId,proto3" json:"merchant_principal_id,omitempty"`
+	DriverPrincipalId   string                 `protobuf:"bytes,7,opt,name=driver_principal_id,json=driverPrincipalId,proto3" json:"driver_principal_id,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GetOrderCallContextResponse) Reset() {
+	*x = GetOrderCallContextResponse{}
+	mi := &file_order_v1_order_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetOrderCallContextResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetOrderCallContextResponse) ProtoMessage() {}
+
+func (x *GetOrderCallContextResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_order_v1_order_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetOrderCallContextResponse.ProtoReflect.Descriptor instead.
+func (*GetOrderCallContextResponse) Descriptor() ([]byte, []int) {
+	return file_order_v1_order_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetOrderCallContextResponse) GetFound() bool {
+	if x != nil {
+		return x.Found
+	}
+	return false
+}
+
+func (x *GetOrderCallContextResponse) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *GetOrderCallContextResponse) GetOrderNumber() string {
+	if x != nil {
+		return x.OrderNumber
+	}
+	return ""
+}
+
+func (x *GetOrderCallContextResponse) GetStatus() v1.OrderStatus {
+	if x != nil {
+		return x.Status
+	}
+	return v1.OrderStatus(0)
+}
+
+func (x *GetOrderCallContextResponse) GetCustomerPrincipalId() string {
+	if x != nil {
+		return x.CustomerPrincipalId
+	}
+	return ""
+}
+
+func (x *GetOrderCallContextResponse) GetMerchantPrincipalId() string {
+	if x != nil {
+		return x.MerchantPrincipalId
+	}
+	return ""
+}
+
+func (x *GetOrderCallContextResponse) GetDriverPrincipalId() string {
+	if x != nil {
+		return x.DriverPrincipalId
+	}
+	return ""
+}
+
 var File_order_v1_order_proto protoreflect.FileDescriptor
 
 const file_order_v1_order_proto_rawDesc = "" +
@@ -1423,13 +1559,23 @@ const file_order_v1_order_proto_rawDesc = "" +
 	"\x1aOrdersChangedSinceResponse\x121\n" +
 	"\bupserted\x18\x01 \x03(\v2\x15.order.v1.OrderRecordR\bupserted\x12)\n" +
 	"\x04next\x18\x02 \x01(\v2\x15.order.v1.OrderCursorR\x04next\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore*\x9f\x01\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"?\n" +
+	"\x1aGetOrderCallContextRequest\x12!\n" +
+	"\forder_number\x18\x01 \x01(\tR\vorderNumber\"\xb9\x02\n" +
+	"\x1bGetOrderCallContextResponse\x12\x14\n" +
+	"\x05found\x18\x01 \x01(\bR\x05found\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12!\n" +
+	"\forder_number\x18\x03 \x01(\tR\vorderNumber\x12.\n" +
+	"\x06status\x18\x04 \x01(\x0e2\x16.common.v1.OrderStatusR\x06status\x122\n" +
+	"\x15customer_principal_id\x18\x05 \x01(\tR\x13customerPrincipalId\x122\n" +
+	"\x15merchant_principal_id\x18\x06 \x01(\tR\x13merchantPrincipalId\x12.\n" +
+	"\x13driver_principal_id\x18\a \x01(\tR\x11driverPrincipalId*\x9f\x01\n" +
 	"\fReturnStatus\x12\x1d\n" +
 	"\x19RETURN_STATUS_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12RETURN_STATUS_OPEN\x10\x01\x12 \n" +
 	"\x1cRETURN_STATUS_GOODS_RECEIVED\x10\x02\x12\x1a\n" +
 	"\x16RETURN_STATUS_RESOLVED\x10\x03\x12\x1a\n" +
-	"\x16RETURN_STATUS_REJECTED\x10\x042\x94\x05\n" +
+	"\x16RETURN_STATUS_REJECTED\x10\x042\xf8\x05\n" +
 	"\fOrderService\x12V\n" +
 	"\x0fGetOrderDetails\x12 .order.v1.GetOrderDetailsRequest\x1a!.order.v1.GetOrderDetailsResponse\x12k\n" +
 	"\x16ListOrdersForPrincipal\x12'.order.v1.ListOrdersForPrincipalRequest\x1a(.order.v1.ListOrdersForPrincipalResponse\x12\\\n" +
@@ -1438,7 +1584,8 @@ const file_order_v1_order_proto_rawDesc = "" +
 	"\n" +
 	"OpenReturn\x12\x1b.order.v1.OpenReturnRequest\x1a\x1c.order.v1.OpenReturnResponse\x12b\n" +
 	"\x13ReturnGoodsReceived\x12$.order.v1.ReturnGoodsReceivedRequest\x1a%.order.v1.ReturnGoodsReceivedResponse\x12_\n" +
-	"\x12OrdersChangedSince\x12#.order.v1.OrdersChangedSinceRequest\x1a$.order.v1.OrdersChangedSinceResponseb\x06proto3"
+	"\x12OrdersChangedSince\x12#.order.v1.OrdersChangedSinceRequest\x1a$.order.v1.OrdersChangedSinceResponse\x12b\n" +
+	"\x13GetOrderCallContext\x12$.order.v1.GetOrderCallContextRequest\x1a%.order.v1.GetOrderCallContextResponseb\x06proto3"
 
 var (
 	file_order_v1_order_proto_rawDescOnce sync.Once
@@ -1453,7 +1600,7 @@ func file_order_v1_order_proto_rawDescGZIP() []byte {
 }
 
 var file_order_v1_order_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_order_v1_order_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_order_v1_order_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_order_v1_order_proto_goTypes = []any{
 	(ReturnStatus)(0),                      // 0: order.v1.ReturnStatus
 	(*OpenReturnRequest)(nil),              // 1: order.v1.OpenReturnRequest
@@ -1474,60 +1621,65 @@ var file_order_v1_order_proto_goTypes = []any{
 	(*OrderRecord)(nil),                    // 16: order.v1.OrderRecord
 	(*OrdersChangedSinceRequest)(nil),      // 17: order.v1.OrdersChangedSinceRequest
 	(*OrdersChangedSinceResponse)(nil),     // 18: order.v1.OrdersChangedSinceResponse
-	(*v1.IdempotencyKey)(nil),              // 19: common.v1.IdempotencyKey
-	(*v1.ErrorDetail)(nil),                 // 20: common.v1.ErrorDetail
-	(*v1.Money)(nil),                       // 21: common.v1.Money
-	(v1.OrderStatus)(0),                    // 22: common.v1.OrderStatus
-	(*v1.Address)(nil),                     // 23: common.v1.Address
-	(*timestamppb.Timestamp)(nil),          // 24: google.protobuf.Timestamp
+	(*GetOrderCallContextRequest)(nil),     // 19: order.v1.GetOrderCallContextRequest
+	(*GetOrderCallContextResponse)(nil),    // 20: order.v1.GetOrderCallContextResponse
+	(*v1.IdempotencyKey)(nil),              // 21: common.v1.IdempotencyKey
+	(*v1.ErrorDetail)(nil),                 // 22: common.v1.ErrorDetail
+	(*v1.Money)(nil),                       // 23: common.v1.Money
+	(v1.OrderStatus)(0),                    // 24: common.v1.OrderStatus
+	(*v1.Address)(nil),                     // 25: common.v1.Address
+	(*timestamppb.Timestamp)(nil),          // 26: google.protobuf.Timestamp
 }
 var file_order_v1_order_proto_depIdxs = []int32{
-	19, // 0: order.v1.OpenReturnRequest.idempotency_key:type_name -> common.v1.IdempotencyKey
+	21, // 0: order.v1.OpenReturnRequest.idempotency_key:type_name -> common.v1.IdempotencyKey
 	0,  // 1: order.v1.OpenReturnResponse.status:type_name -> order.v1.ReturnStatus
-	20, // 2: order.v1.OpenReturnResponse.error:type_name -> common.v1.ErrorDetail
+	22, // 2: order.v1.OpenReturnResponse.error:type_name -> common.v1.ErrorDetail
 	3,  // 3: order.v1.ReturnGoodsReceivedRequest.lines:type_name -> order.v1.ReturnedLine
-	19, // 4: order.v1.ReturnGoodsReceivedRequest.idempotency_key:type_name -> common.v1.IdempotencyKey
+	21, // 4: order.v1.ReturnGoodsReceivedRequest.idempotency_key:type_name -> common.v1.IdempotencyKey
 	0,  // 5: order.v1.ReturnGoodsReceivedResponse.status:type_name -> order.v1.ReturnStatus
-	20, // 6: order.v1.ReturnGoodsReceivedResponse.error:type_name -> common.v1.ErrorDetail
-	20, // 7: order.v1.OrderDeliveredResponse.error:type_name -> common.v1.ErrorDetail
-	20, // 8: order.v1.FulfillmentPackedResponse.error:type_name -> common.v1.ErrorDetail
-	21, // 9: order.v1.OrderLine.unit_price:type_name -> common.v1.Money
-	21, // 10: order.v1.OrderLine.line_subtotal:type_name -> common.v1.Money
-	22, // 11: order.v1.GetOrderDetailsResponse.status:type_name -> common.v1.OrderStatus
-	21, // 12: order.v1.GetOrderDetailsResponse.subtotal:type_name -> common.v1.Money
-	21, // 13: order.v1.GetOrderDetailsResponse.discount_amount:type_name -> common.v1.Money
-	21, // 14: order.v1.GetOrderDetailsResponse.shipping_fee:type_name -> common.v1.Money
-	21, // 15: order.v1.GetOrderDetailsResponse.final_total:type_name -> common.v1.Money
+	22, // 6: order.v1.ReturnGoodsReceivedResponse.error:type_name -> common.v1.ErrorDetail
+	22, // 7: order.v1.OrderDeliveredResponse.error:type_name -> common.v1.ErrorDetail
+	22, // 8: order.v1.FulfillmentPackedResponse.error:type_name -> common.v1.ErrorDetail
+	23, // 9: order.v1.OrderLine.unit_price:type_name -> common.v1.Money
+	23, // 10: order.v1.OrderLine.line_subtotal:type_name -> common.v1.Money
+	24, // 11: order.v1.GetOrderDetailsResponse.status:type_name -> common.v1.OrderStatus
+	23, // 12: order.v1.GetOrderDetailsResponse.subtotal:type_name -> common.v1.Money
+	23, // 13: order.v1.GetOrderDetailsResponse.discount_amount:type_name -> common.v1.Money
+	23, // 14: order.v1.GetOrderDetailsResponse.shipping_fee:type_name -> common.v1.Money
+	23, // 15: order.v1.GetOrderDetailsResponse.final_total:type_name -> common.v1.Money
 	11, // 16: order.v1.GetOrderDetailsResponse.lines:type_name -> order.v1.OrderLine
-	23, // 17: order.v1.GetOrderDetailsResponse.shipping_address:type_name -> common.v1.Address
-	22, // 18: order.v1.ListOrdersForPrincipalRequest.status:type_name -> common.v1.OrderStatus
+	25, // 17: order.v1.GetOrderDetailsResponse.shipping_address:type_name -> common.v1.Address
+	24, // 18: order.v1.ListOrdersForPrincipalRequest.status:type_name -> common.v1.OrderStatus
 	12, // 19: order.v1.ListOrdersForPrincipalResponse.orders:type_name -> order.v1.GetOrderDetailsResponse
-	24, // 20: order.v1.OrderCursor.updated_through:type_name -> google.protobuf.Timestamp
-	22, // 21: order.v1.OrderRecord.status:type_name -> common.v1.OrderStatus
-	24, // 22: order.v1.OrderRecord.placed_at:type_name -> google.protobuf.Timestamp
-	24, // 23: order.v1.OrderRecord.updated_at:type_name -> google.protobuf.Timestamp
+	26, // 20: order.v1.OrderCursor.updated_through:type_name -> google.protobuf.Timestamp
+	24, // 21: order.v1.OrderRecord.status:type_name -> common.v1.OrderStatus
+	26, // 22: order.v1.OrderRecord.placed_at:type_name -> google.protobuf.Timestamp
+	26, // 23: order.v1.OrderRecord.updated_at:type_name -> google.protobuf.Timestamp
 	15, // 24: order.v1.OrdersChangedSinceRequest.cursor:type_name -> order.v1.OrderCursor
 	16, // 25: order.v1.OrdersChangedSinceResponse.upserted:type_name -> order.v1.OrderRecord
 	15, // 26: order.v1.OrdersChangedSinceResponse.next:type_name -> order.v1.OrderCursor
-	10, // 27: order.v1.OrderService.GetOrderDetails:input_type -> order.v1.GetOrderDetailsRequest
-	13, // 28: order.v1.OrderService.ListOrdersForPrincipal:input_type -> order.v1.ListOrdersForPrincipalRequest
-	8,  // 29: order.v1.OrderService.FulfillmentPacked:input_type -> order.v1.FulfillmentPackedRequest
-	6,  // 30: order.v1.OrderService.OrderDelivered:input_type -> order.v1.OrderDeliveredRequest
-	1,  // 31: order.v1.OrderService.OpenReturn:input_type -> order.v1.OpenReturnRequest
-	4,  // 32: order.v1.OrderService.ReturnGoodsReceived:input_type -> order.v1.ReturnGoodsReceivedRequest
-	17, // 33: order.v1.OrderService.OrdersChangedSince:input_type -> order.v1.OrdersChangedSinceRequest
-	12, // 34: order.v1.OrderService.GetOrderDetails:output_type -> order.v1.GetOrderDetailsResponse
-	14, // 35: order.v1.OrderService.ListOrdersForPrincipal:output_type -> order.v1.ListOrdersForPrincipalResponse
-	9,  // 36: order.v1.OrderService.FulfillmentPacked:output_type -> order.v1.FulfillmentPackedResponse
-	7,  // 37: order.v1.OrderService.OrderDelivered:output_type -> order.v1.OrderDeliveredResponse
-	2,  // 38: order.v1.OrderService.OpenReturn:output_type -> order.v1.OpenReturnResponse
-	5,  // 39: order.v1.OrderService.ReturnGoodsReceived:output_type -> order.v1.ReturnGoodsReceivedResponse
-	18, // 40: order.v1.OrderService.OrdersChangedSince:output_type -> order.v1.OrdersChangedSinceResponse
-	34, // [34:41] is the sub-list for method output_type
-	27, // [27:34] is the sub-list for method input_type
-	27, // [27:27] is the sub-list for extension type_name
-	27, // [27:27] is the sub-list for extension extendee
-	0,  // [0:27] is the sub-list for field type_name
+	24, // 27: order.v1.GetOrderCallContextResponse.status:type_name -> common.v1.OrderStatus
+	10, // 28: order.v1.OrderService.GetOrderDetails:input_type -> order.v1.GetOrderDetailsRequest
+	13, // 29: order.v1.OrderService.ListOrdersForPrincipal:input_type -> order.v1.ListOrdersForPrincipalRequest
+	8,  // 30: order.v1.OrderService.FulfillmentPacked:input_type -> order.v1.FulfillmentPackedRequest
+	6,  // 31: order.v1.OrderService.OrderDelivered:input_type -> order.v1.OrderDeliveredRequest
+	1,  // 32: order.v1.OrderService.OpenReturn:input_type -> order.v1.OpenReturnRequest
+	4,  // 33: order.v1.OrderService.ReturnGoodsReceived:input_type -> order.v1.ReturnGoodsReceivedRequest
+	17, // 34: order.v1.OrderService.OrdersChangedSince:input_type -> order.v1.OrdersChangedSinceRequest
+	19, // 35: order.v1.OrderService.GetOrderCallContext:input_type -> order.v1.GetOrderCallContextRequest
+	12, // 36: order.v1.OrderService.GetOrderDetails:output_type -> order.v1.GetOrderDetailsResponse
+	14, // 37: order.v1.OrderService.ListOrdersForPrincipal:output_type -> order.v1.ListOrdersForPrincipalResponse
+	9,  // 38: order.v1.OrderService.FulfillmentPacked:output_type -> order.v1.FulfillmentPackedResponse
+	7,  // 39: order.v1.OrderService.OrderDelivered:output_type -> order.v1.OrderDeliveredResponse
+	2,  // 40: order.v1.OrderService.OpenReturn:output_type -> order.v1.OpenReturnResponse
+	5,  // 41: order.v1.OrderService.ReturnGoodsReceived:output_type -> order.v1.ReturnGoodsReceivedResponse
+	18, // 42: order.v1.OrderService.OrdersChangedSince:output_type -> order.v1.OrdersChangedSinceResponse
+	20, // 43: order.v1.OrderService.GetOrderCallContext:output_type -> order.v1.GetOrderCallContextResponse
+	36, // [36:44] is the sub-list for method output_type
+	28, // [28:36] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_order_v1_order_proto_init() }
@@ -1542,7 +1694,7 @@ func file_order_v1_order_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_order_v1_order_proto_rawDesc), len(file_order_v1_order_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   18,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

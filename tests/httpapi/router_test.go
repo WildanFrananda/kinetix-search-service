@@ -262,14 +262,18 @@ func TestHitsCarryThePriceExactly(t *testing.T) {
 		Total: 1,
 		Hits: []search.Hit[search.ProductDoc]{{
 			Doc: search.ProductDoc{
-				ID:         productID(t, "p-1"),
-				PriceMinor: 9_007_199_254_740_99,
-				Currency:   "IDR",
+				ID:                productID(t, "p-1"),
+				MerchantStoreName: "Toko Merdeka",
+				ImageURL:          "https://cdn.kinetix.test/p-1.webp",
+				PriceMinor:        9_007_199_254_740_99,
+				Currency:          "IDR",
 			},
 		}},
 	}
 
-	_, body := h.get(t, "/api/v1/products/search?q=x")
+	_, body := h.get(t, "/api/v1/products/search?q=x&sort=price_desc")
+
+	require.Equal(t, search.RankByPriceDesc, h.searcher.Asked[0].Ranking)
 
 	hits, ok := body["hits"].([]any)
 	require.True(t, ok)
@@ -278,6 +282,8 @@ func TestHitsCarryThePriceExactly(t *testing.T) {
 	require.True(t, ok)
 	require.Equal(t, "p-1", first["id"])
 	require.Equal(t, "IDR", first["currency"])
+	require.Equal(t, "https://cdn.kinetix.test/p-1.webp", first["image_url"])
+	require.Equal(t, "Toko Merdeka", first["merchant_store_name"])
 }
 
 func TestSuggestReturnsAnArrayRatherThanNull(t *testing.T) {

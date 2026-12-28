@@ -136,6 +136,58 @@ func (MerchantStatus) EnumDescriptor() ([]byte, []int) {
 	return file_identity_v1_identity_proto_rawDescGZIP(), []int{1}
 }
 
+type CourierStatus int32
+
+const (
+	CourierStatus_COURIER_STATUS_UNSPECIFIED CourierStatus = 0
+	CourierStatus_COURIER_STATUS_PENDING     CourierStatus = 1
+	CourierStatus_COURIER_STATUS_APPROVED    CourierStatus = 2
+	CourierStatus_COURIER_STATUS_REJECTED    CourierStatus = 3
+)
+
+// Enum value maps for CourierStatus.
+var (
+	CourierStatus_name = map[int32]string{
+		0: "COURIER_STATUS_UNSPECIFIED",
+		1: "COURIER_STATUS_PENDING",
+		2: "COURIER_STATUS_APPROVED",
+		3: "COURIER_STATUS_REJECTED",
+	}
+	CourierStatus_value = map[string]int32{
+		"COURIER_STATUS_UNSPECIFIED": 0,
+		"COURIER_STATUS_PENDING":     1,
+		"COURIER_STATUS_APPROVED":    2,
+		"COURIER_STATUS_REJECTED":    3,
+	}
+)
+
+func (x CourierStatus) Enum() *CourierStatus {
+	p := new(CourierStatus)
+	*p = x
+	return p
+}
+
+func (x CourierStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CourierStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_identity_v1_identity_proto_enumTypes[2].Descriptor()
+}
+
+func (CourierStatus) Type() protoreflect.EnumType {
+	return &file_identity_v1_identity_proto_enumTypes[2]
+}
+
+func (x CourierStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CourierStatus.Descriptor instead.
+func (CourierStatus) EnumDescriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{2}
+}
+
 type ServiceLocalId struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Service       string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
@@ -1100,6 +1152,134 @@ func (x *MerchantsChangedSinceResponse) GetHasMore() bool {
 	return false
 }
 
+type GetCourierStandingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PrincipalId   string                 `protobuf:"bytes,1,opt,name=principal_id,json=principalId,proto3" json:"principal_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCourierStandingRequest) Reset() {
+	*x = GetCourierStandingRequest{}
+	mi := &file_identity_v1_identity_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCourierStandingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCourierStandingRequest) ProtoMessage() {}
+
+func (x *GetCourierStandingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCourierStandingRequest.ProtoReflect.Descriptor instead.
+func (*GetCourierStandingRequest) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetCourierStandingRequest) GetPrincipalId() string {
+	if x != nil {
+		return x.PrincipalId
+	}
+	return ""
+}
+
+type GetCourierStandingResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Found              bool                   `protobuf:"varint,1,opt,name=found,proto3" json:"found,omitempty"`
+	CourierPrincipalId string                 `protobuf:"bytes,2,opt,name=courier_principal_id,json=courierPrincipalId,proto3" json:"courier_principal_id,omitempty"`
+	VehiclePlate       string                 `protobuf:"bytes,3,opt,name=vehicle_plate,json=vehiclePlate,proto3" json:"vehicle_plate,omitempty"`
+	CapacityKg         int32                  `protobuf:"varint,4,opt,name=capacity_kg,json=capacityKg,proto3" json:"capacity_kg,omitempty"`
+	Status             CourierStatus          `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.CourierStatus" json:"status,omitempty"`
+	MayDrive           bool                   `protobuf:"varint,6,opt,name=may_drive,json=mayDrive,proto3" json:"may_drive,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GetCourierStandingResponse) Reset() {
+	*x = GetCourierStandingResponse{}
+	mi := &file_identity_v1_identity_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCourierStandingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCourierStandingResponse) ProtoMessage() {}
+
+func (x *GetCourierStandingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_identity_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCourierStandingResponse.ProtoReflect.Descriptor instead.
+func (*GetCourierStandingResponse) Descriptor() ([]byte, []int) {
+	return file_identity_v1_identity_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetCourierStandingResponse) GetFound() bool {
+	if x != nil {
+		return x.Found
+	}
+	return false
+}
+
+func (x *GetCourierStandingResponse) GetCourierPrincipalId() string {
+	if x != nil {
+		return x.CourierPrincipalId
+	}
+	return ""
+}
+
+func (x *GetCourierStandingResponse) GetVehiclePlate() string {
+	if x != nil {
+		return x.VehiclePlate
+	}
+	return ""
+}
+
+func (x *GetCourierStandingResponse) GetCapacityKg() int32 {
+	if x != nil {
+		return x.CapacityKg
+	}
+	return 0
+}
+
+func (x *GetCourierStandingResponse) GetStatus() CourierStatus {
+	if x != nil {
+		return x.Status
+	}
+	return CourierStatus_COURIER_STATUS_UNSPECIFIED
+}
+
+func (x *GetCourierStandingResponse) GetMayDrive() bool {
+	if x != nil {
+		return x.MayDrive
+	}
+	return false
+}
+
 var File_identity_v1_identity_proto protoreflect.FileDescriptor
 
 const file_identity_v1_identity_proto_rawDesc = "" +
@@ -1179,7 +1359,17 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\bupserted\x18\x01 \x03(\v2\x1b.identity.v1.MerchantRecordR\bupserted\x122\n" +
 	"\x15removed_principal_ids\x18\x02 \x03(\tR\x13removedPrincipalIds\x12/\n" +
 	"\x04next\x18\x03 \x01(\v2\x1b.identity.v1.MerchantCursorR\x04next\x12\x19\n" +
-	"\bhas_more\x18\x04 \x01(\bR\ahasMore*\xba\x01\n" +
+	"\bhas_more\x18\x04 \x01(\bR\ahasMore\">\n" +
+	"\x19GetCourierStandingRequest\x12!\n" +
+	"\fprincipal_id\x18\x01 \x01(\tR\vprincipalId\"\xfb\x01\n" +
+	"\x1aGetCourierStandingResponse\x12\x14\n" +
+	"\x05found\x18\x01 \x01(\bR\x05found\x120\n" +
+	"\x14courier_principal_id\x18\x02 \x01(\tR\x12courierPrincipalId\x12#\n" +
+	"\rvehicle_plate\x18\x03 \x01(\tR\fvehiclePlate\x12\x1f\n" +
+	"\vcapacity_kg\x18\x04 \x01(\x05R\n" +
+	"capacityKg\x122\n" +
+	"\x06status\x18\x05 \x01(\x0e2\x1a.identity.v1.CourierStatusR\x06status\x12\x1b\n" +
+	"\tmay_drive\x18\x06 \x01(\bR\bmayDrive*\xba\x01\n" +
 	"\rPrincipalKind\x12\x1e\n" +
 	"\x1aPRINCIPAL_KIND_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17PRINCIPAL_KIND_CUSTOMER\x10\x01\x12\x1b\n" +
@@ -1192,12 +1382,18 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x17MERCHANT_STATUS_PENDING\x10\x01\x12\x1c\n" +
 	"\x18MERCHANT_STATUS_VERIFIED\x10\x02\x12\x1d\n" +
 	"\x19MERCHANT_STATUS_SUSPENDED\x10\x03\x12\x1a\n" +
-	"\x16MERCHANT_STATUS_CLOSED\x10\x042\xc8\x04\n" +
+	"\x16MERCHANT_STATUS_CLOSED\x10\x04*\x85\x01\n" +
+	"\rCourierStatus\x12\x1e\n" +
+	"\x1aCOURIER_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16COURIER_STATUS_PENDING\x10\x01\x12\x1b\n" +
+	"\x17COURIER_STATUS_APPROVED\x10\x02\x12\x1b\n" +
+	"\x17COURIER_STATUS_REJECTED\x10\x032\xaf\x05\n" +
 	"\x0fIdentityService\x12_\n" +
 	"\x10ResolvePrincipal\x12$.identity.v1.ResolvePrincipalRequest\x1a%.identity.v1.ResolvePrincipalResponse\x12S\n" +
 	"\fGetPrincipal\x12 .identity.v1.GetPrincipalRequest\x1a!.identity.v1.GetPrincipalResponse\x12Y\n" +
 	"\x0eGetUserProfile\x12\".identity.v1.GetUserProfileRequest\x1a#.identity.v1.GetUserProfileResponse\x12\\\n" +
-	"\x0fGetMerchantInfo\x12#.identity.v1.GetMerchantInfoRequest\x1a$.identity.v1.GetMerchantInfoResponse\x12V\n" +
+	"\x0fGetMerchantInfo\x12#.identity.v1.GetMerchantInfoRequest\x1a$.identity.v1.GetMerchantInfoResponse\x12e\n" +
+	"\x12GetCourierStanding\x12&.identity.v1.GetCourierStandingRequest\x1a'.identity.v1.GetCourierStandingResponse\x12V\n" +
 	"\rValidateToken\x12!.identity.v1.ValidateTokenRequest\x1a\".identity.v1.ValidateTokenResponse\x12n\n" +
 	"\x15MerchantsChangedSince\x12).identity.v1.MerchantsChangedSinceRequest\x1a*.identity.v1.MerchantsChangedSinceResponseb\x06proto3"
 
@@ -1213,64 +1409,70 @@ func file_identity_v1_identity_proto_rawDescGZIP() []byte {
 	return file_identity_v1_identity_proto_rawDescData
 }
 
-var file_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_identity_v1_identity_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_identity_v1_identity_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_identity_v1_identity_proto_goTypes = []any{
 	(PrincipalKind)(0),                    // 0: identity.v1.PrincipalKind
 	(MerchantStatus)(0),                   // 1: identity.v1.MerchantStatus
-	(*ServiceLocalId)(nil),                // 2: identity.v1.ServiceLocalId
-	(*ResolvePrincipalRequest)(nil),       // 3: identity.v1.ResolvePrincipalRequest
-	(*ResolvePrincipalResponse)(nil),      // 4: identity.v1.ResolvePrincipalResponse
-	(*GetPrincipalRequest)(nil),           // 5: identity.v1.GetPrincipalRequest
-	(*GetPrincipalResponse)(nil),          // 6: identity.v1.GetPrincipalResponse
-	(*GetUserProfileRequest)(nil),         // 7: identity.v1.GetUserProfileRequest
-	(*GetUserProfileResponse)(nil),        // 8: identity.v1.GetUserProfileResponse
-	(*GetMerchantInfoRequest)(nil),        // 9: identity.v1.GetMerchantInfoRequest
-	(*GetMerchantInfoResponse)(nil),       // 10: identity.v1.GetMerchantInfoResponse
-	(*ValidateTokenRequest)(nil),          // 11: identity.v1.ValidateTokenRequest
-	(*ValidateTokenResponse)(nil),         // 12: identity.v1.ValidateTokenResponse
-	(*MerchantCursor)(nil),                // 13: identity.v1.MerchantCursor
-	(*MerchantRecord)(nil),                // 14: identity.v1.MerchantRecord
-	(*MerchantsChangedSinceRequest)(nil),  // 15: identity.v1.MerchantsChangedSinceRequest
-	(*MerchantsChangedSinceResponse)(nil), // 16: identity.v1.MerchantsChangedSinceResponse
-	(*v1.GeoPoint)(nil),                   // 17: common.v1.GeoPoint
-	(*v1.Address)(nil),                    // 18: common.v1.Address
-	(*timestamppb.Timestamp)(nil),         // 19: google.protobuf.Timestamp
+	(CourierStatus)(0),                    // 2: identity.v1.CourierStatus
+	(*ServiceLocalId)(nil),                // 3: identity.v1.ServiceLocalId
+	(*ResolvePrincipalRequest)(nil),       // 4: identity.v1.ResolvePrincipalRequest
+	(*ResolvePrincipalResponse)(nil),      // 5: identity.v1.ResolvePrincipalResponse
+	(*GetPrincipalRequest)(nil),           // 6: identity.v1.GetPrincipalRequest
+	(*GetPrincipalResponse)(nil),          // 7: identity.v1.GetPrincipalResponse
+	(*GetUserProfileRequest)(nil),         // 8: identity.v1.GetUserProfileRequest
+	(*GetUserProfileResponse)(nil),        // 9: identity.v1.GetUserProfileResponse
+	(*GetMerchantInfoRequest)(nil),        // 10: identity.v1.GetMerchantInfoRequest
+	(*GetMerchantInfoResponse)(nil),       // 11: identity.v1.GetMerchantInfoResponse
+	(*ValidateTokenRequest)(nil),          // 12: identity.v1.ValidateTokenRequest
+	(*ValidateTokenResponse)(nil),         // 13: identity.v1.ValidateTokenResponse
+	(*MerchantCursor)(nil),                // 14: identity.v1.MerchantCursor
+	(*MerchantRecord)(nil),                // 15: identity.v1.MerchantRecord
+	(*MerchantsChangedSinceRequest)(nil),  // 16: identity.v1.MerchantsChangedSinceRequest
+	(*MerchantsChangedSinceResponse)(nil), // 17: identity.v1.MerchantsChangedSinceResponse
+	(*GetCourierStandingRequest)(nil),     // 18: identity.v1.GetCourierStandingRequest
+	(*GetCourierStandingResponse)(nil),    // 19: identity.v1.GetCourierStandingResponse
+	(*v1.GeoPoint)(nil),                   // 20: common.v1.GeoPoint
+	(*v1.Address)(nil),                    // 21: common.v1.Address
+	(*timestamppb.Timestamp)(nil),         // 22: google.protobuf.Timestamp
 }
 var file_identity_v1_identity_proto_depIdxs = []int32{
-	2,  // 0: identity.v1.ResolvePrincipalRequest.service_local_id:type_name -> identity.v1.ServiceLocalId
+	3,  // 0: identity.v1.ResolvePrincipalRequest.service_local_id:type_name -> identity.v1.ServiceLocalId
 	0,  // 1: identity.v1.ResolvePrincipalResponse.kind:type_name -> identity.v1.PrincipalKind
 	0,  // 2: identity.v1.GetPrincipalResponse.kind:type_name -> identity.v1.PrincipalKind
-	2,  // 3: identity.v1.GetPrincipalResponse.aliases:type_name -> identity.v1.ServiceLocalId
+	3,  // 3: identity.v1.GetPrincipalResponse.aliases:type_name -> identity.v1.ServiceLocalId
 	0,  // 4: identity.v1.GetUserProfileResponse.kind:type_name -> identity.v1.PrincipalKind
-	17, // 5: identity.v1.GetUserProfileResponse.location:type_name -> common.v1.GeoPoint
+	20, // 5: identity.v1.GetUserProfileResponse.location:type_name -> common.v1.GeoPoint
 	1,  // 6: identity.v1.GetMerchantInfoResponse.status:type_name -> identity.v1.MerchantStatus
-	18, // 7: identity.v1.GetMerchantInfoResponse.pickup_address:type_name -> common.v1.Address
-	17, // 8: identity.v1.GetMerchantInfoResponse.location:type_name -> common.v1.GeoPoint
+	21, // 7: identity.v1.GetMerchantInfoResponse.pickup_address:type_name -> common.v1.Address
+	20, // 8: identity.v1.GetMerchantInfoResponse.location:type_name -> common.v1.GeoPoint
 	0,  // 9: identity.v1.ValidateTokenResponse.kind:type_name -> identity.v1.PrincipalKind
-	19, // 10: identity.v1.MerchantCursor.updated_through:type_name -> google.protobuf.Timestamp
+	22, // 10: identity.v1.MerchantCursor.updated_through:type_name -> google.protobuf.Timestamp
 	1,  // 11: identity.v1.MerchantRecord.status:type_name -> identity.v1.MerchantStatus
-	19, // 12: identity.v1.MerchantRecord.updated_at:type_name -> google.protobuf.Timestamp
-	13, // 13: identity.v1.MerchantsChangedSinceRequest.cursor:type_name -> identity.v1.MerchantCursor
-	14, // 14: identity.v1.MerchantsChangedSinceResponse.upserted:type_name -> identity.v1.MerchantRecord
-	13, // 15: identity.v1.MerchantsChangedSinceResponse.next:type_name -> identity.v1.MerchantCursor
-	3,  // 16: identity.v1.IdentityService.ResolvePrincipal:input_type -> identity.v1.ResolvePrincipalRequest
-	5,  // 17: identity.v1.IdentityService.GetPrincipal:input_type -> identity.v1.GetPrincipalRequest
-	7,  // 18: identity.v1.IdentityService.GetUserProfile:input_type -> identity.v1.GetUserProfileRequest
-	9,  // 19: identity.v1.IdentityService.GetMerchantInfo:input_type -> identity.v1.GetMerchantInfoRequest
-	11, // 20: identity.v1.IdentityService.ValidateToken:input_type -> identity.v1.ValidateTokenRequest
-	15, // 21: identity.v1.IdentityService.MerchantsChangedSince:input_type -> identity.v1.MerchantsChangedSinceRequest
-	4,  // 22: identity.v1.IdentityService.ResolvePrincipal:output_type -> identity.v1.ResolvePrincipalResponse
-	6,  // 23: identity.v1.IdentityService.GetPrincipal:output_type -> identity.v1.GetPrincipalResponse
-	8,  // 24: identity.v1.IdentityService.GetUserProfile:output_type -> identity.v1.GetUserProfileResponse
-	10, // 25: identity.v1.IdentityService.GetMerchantInfo:output_type -> identity.v1.GetMerchantInfoResponse
-	12, // 26: identity.v1.IdentityService.ValidateToken:output_type -> identity.v1.ValidateTokenResponse
-	16, // 27: identity.v1.IdentityService.MerchantsChangedSince:output_type -> identity.v1.MerchantsChangedSinceResponse
-	22, // [22:28] is the sub-list for method output_type
-	16, // [16:22] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	22, // 12: identity.v1.MerchantRecord.updated_at:type_name -> google.protobuf.Timestamp
+	14, // 13: identity.v1.MerchantsChangedSinceRequest.cursor:type_name -> identity.v1.MerchantCursor
+	15, // 14: identity.v1.MerchantsChangedSinceResponse.upserted:type_name -> identity.v1.MerchantRecord
+	14, // 15: identity.v1.MerchantsChangedSinceResponse.next:type_name -> identity.v1.MerchantCursor
+	2,  // 16: identity.v1.GetCourierStandingResponse.status:type_name -> identity.v1.CourierStatus
+	4,  // 17: identity.v1.IdentityService.ResolvePrincipal:input_type -> identity.v1.ResolvePrincipalRequest
+	6,  // 18: identity.v1.IdentityService.GetPrincipal:input_type -> identity.v1.GetPrincipalRequest
+	8,  // 19: identity.v1.IdentityService.GetUserProfile:input_type -> identity.v1.GetUserProfileRequest
+	10, // 20: identity.v1.IdentityService.GetMerchantInfo:input_type -> identity.v1.GetMerchantInfoRequest
+	18, // 21: identity.v1.IdentityService.GetCourierStanding:input_type -> identity.v1.GetCourierStandingRequest
+	12, // 22: identity.v1.IdentityService.ValidateToken:input_type -> identity.v1.ValidateTokenRequest
+	16, // 23: identity.v1.IdentityService.MerchantsChangedSince:input_type -> identity.v1.MerchantsChangedSinceRequest
+	5,  // 24: identity.v1.IdentityService.ResolvePrincipal:output_type -> identity.v1.ResolvePrincipalResponse
+	7,  // 25: identity.v1.IdentityService.GetPrincipal:output_type -> identity.v1.GetPrincipalResponse
+	9,  // 26: identity.v1.IdentityService.GetUserProfile:output_type -> identity.v1.GetUserProfileResponse
+	11, // 27: identity.v1.IdentityService.GetMerchantInfo:output_type -> identity.v1.GetMerchantInfoResponse
+	19, // 28: identity.v1.IdentityService.GetCourierStanding:output_type -> identity.v1.GetCourierStandingResponse
+	13, // 29: identity.v1.IdentityService.ValidateToken:output_type -> identity.v1.ValidateTokenResponse
+	17, // 30: identity.v1.IdentityService.MerchantsChangedSince:output_type -> identity.v1.MerchantsChangedSinceResponse
+	24, // [24:31] is the sub-list for method output_type
+	17, // [17:24] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_identity_proto_init() }
@@ -1284,8 +1486,8 @@ func file_identity_v1_identity_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_identity_proto_rawDesc), len(file_identity_v1_identity_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   15,
+			NumEnums:      3,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

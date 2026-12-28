@@ -69,6 +69,7 @@ func EncodeProduct(d search.ProductDoc) map[string]any {
 		"merchant_id": d.MerchantID.String(),
 		"title":       d.Title,
 		"description": d.Description,
+		"image_url":   d.ImageURL,
 		"categories":  d.Categories,
 		"price_minor": d.PriceMinor,
 		"currency":    d.Currency,
@@ -90,14 +91,16 @@ func DecodeProduct(m map[string]any) (search.ProductDoc, error) {
 	merchant, _ := search.NewMerchantID(text(m, "merchant_id"))
 
 	return search.ProductDoc{
-		ID:          id,
-		MerchantID:  merchant,
-		Title:       text(m, "title"),
-		Description: text(m, "description"),
-		Categories:  stringList(m, "categories"),
-		PriceMinor:  number(m, "price_minor"),
-		Currency:    text(m, "currency"),
-		UpdatedAt:   timeFromMillis(m["updated_at"]),
+		ID:                id,
+		MerchantID:        merchant,
+		MerchantStoreName: text(m, "merchant_store_name"),
+		Title:             text(m, "title"),
+		Description:       text(m, "description"),
+		ImageURL:          text(m, "image_url"),
+		Categories:        stringList(m, "categories"),
+		PriceMinor:        number(m, "price_minor"),
+		Currency:          text(m, "currency"),
+		UpdatedAt:         timeFromMillis(m["updated_at"]),
 	}, nil
 }
 

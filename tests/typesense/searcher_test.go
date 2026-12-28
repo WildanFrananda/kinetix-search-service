@@ -3,6 +3,8 @@ package typesense_test
 import (
 	"context"
 	"net/http"
+	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -123,4 +125,78 @@ func TestASuggestionTheEngineRefusesIsTheCallersFault(t *testing.T) {
 
 	require.Error(t, err)
 	require.Equal(t, search.KindMalformedQuery, search.KindOf(err))
+}
+
+func TestProductSearcherEnrichesStoreNamesFromMerchantsCollection(t *testing.T) {
+	var merchantFilter string
+
+	srv := httptest.NewServer(
+		http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+
+			if strings.Contains(r.URL.Path, "/collections/products/") {
+				_, _ = w.Write(
+					[]byte(
+						`{"found":2,"hits":[` +
+							`{"document":{"id":"p-1","merchant_id":"m-1","title":"Tee","image_url":"https://cdn/p1.webp","price_minor":10000,"currency":"IDR","updated_at":1000}},` +
+							`{"document":{"id":"p-2","merchant_id":"m-1","title":"Cap","price_minor":20000,"currency":"IDR","updated_at":1000}}` +
+							`]}`,
+					),
+				)
+
+				return
+			}
+
+			merchantFilter = r.URL.Query().Get("filter_by")
+			_, _ = w.Write([]byte(`{"found":1,"hits":[{"document":{"id":"m-1","display_name":"Alpha Store"}}]}`))
+		}),
+	)
+	t.Cleanup(srv.Close)
+
+	client, err := typesense.Connect(typesense.Settings{URL: srv.URL, APIKey: "fake", Timeout: time.Second})
+	require.NoError(t, err)
+
+	q, err := search.NewQuery("tee", search.WithRanking(search.RankByPriceDesc))
+	require.NoError(t, err)
+
+	res, err := typesense.NewProductSearcher(client).Search(context.Background(), q)
+
+	require.NoError(t, err)
+	require.Equal(t, "id:=[`m-1`]", merchantFilter)
+	require.Len(t, res.Hits, 2)
+	require.Equal(t, "Alpha Store", res.Hits[0].Doc.MerchantStoreName)
+	require.Equal(t, "https://cdn/p1.webp", res.Hits[0].Doc.ImageURL)
+	require.Equal(t, "Alpha Store", res.Hits[1].Doc.MerchantStoreName)
+}
+
+func TestProductSearcherFailsOpenWhenMerchantsCollectionIsMissing(t *testing.T) {
+	srv := httptest.NewServer(
+		http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/json")
+
+			if strings.Contains(r.URL.Path, "/collections/products/") {
+				body := `{"found":1,"hits":[{"document":{"id":"p-1","merchant_id":"m-1","title":"Tee",` +
+					`"price_minor":10000,"currency":"IDR","updated_at":1000}}]}`
+				_, _ = w.Write([]byte(body))
+
+				return
+			}
+
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = w.Write([]byte(`{"message":"Collection not found"}`))
+		}),
+	)
+	t.Cleanup(srv.Close)
+
+	client, err := typesense.Connect(typesense.Settings{URL: srv.URL, APIKey: "fake", Timeout: time.Second})
+	require.NoError(t, err)
+
+	q, err := search.NewQuery("tee")
+	require.NoError(t, err)
+
+	res, err := typesense.NewProductSearcher(client).Search(context.Background(), q)
+
+	require.NoError(t, err)
+	require.Len(t, res.Hits, 1)
+	require.Empty(t, res.Hits[0].Doc.MerchantStoreName)
 }

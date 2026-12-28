@@ -14,8 +14,8 @@ set -eu
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="https://github.com/WildanFrananda/kinetix-contracts.git"
-TAG="v1.5.0"
-COMMIT="261756184a30a73cfaa9daf5b0206262fa4896ef"
+TAG="v1.17.0"
+COMMIT="b7d56eef8a2010605a0a7aef99bfab718bb0a05f"
 DEST="$HERE/contracts"
 GENDIR="$HERE/internal/contractgen"
 
