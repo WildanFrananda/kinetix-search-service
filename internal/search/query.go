@@ -14,6 +14,7 @@ const (
 	RankByRelevance RankingProfile = "relevance"
 	RankByNewest    RankingProfile = "newest"
 	RankByPriceAsc  RankingProfile = "price_asc"
+	RankByPriceDesc RankingProfile = "price_desc"
 )
 
 type Page struct {
@@ -87,7 +88,7 @@ func NewQuery(text string, opts ...QueryOption) (Query, error) {
 	}
 
 	switch q.Ranking {
-	case RankByRelevance, RankByNewest, RankByPriceAsc:
+	case RankByRelevance, RankByNewest, RankByPriceAsc, RankByPriceDesc:
 	default:
 		return Query{}, Errf(KindMalformedQuery, op, nil, "unknown ranking profile %q", q.Ranking)
 	}

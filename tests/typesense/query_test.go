@@ -119,11 +119,14 @@ func TestSortByProfile(t *testing.T) {
 	require.Equal(t, "_text_match:desc", typesense.SortFor(search.Products, search.RankByRelevance))
 	require.Equal(t, "updated_at:desc", typesense.SortFor(search.Products, search.RankByNewest))
 	require.Equal(t, "price_minor:asc", typesense.SortFor(search.Products, search.RankByPriceAsc))
+	require.Equal(t, "price_minor:desc", typesense.SortFor(search.Products, search.RankByPriceDesc))
 }
 
 func TestSortByPriceFallsBackWhereThereIsNoPrice(t *testing.T) {
 	require.Equal(t, "_text_match:desc", typesense.SortFor(search.Merchants, search.RankByPriceAsc))
 	require.Equal(t, "_text_match:desc", typesense.SortFor(search.Orders, search.RankByPriceAsc))
+	require.Equal(t, "_text_match:desc", typesense.SortFor(search.Merchants, search.RankByPriceDesc))
+	require.Equal(t, "_text_match:desc", typesense.SortFor(search.Orders, search.RankByPriceDesc))
 }
 
 func TestQueryFieldsAndWeightsAgree(t *testing.T) {

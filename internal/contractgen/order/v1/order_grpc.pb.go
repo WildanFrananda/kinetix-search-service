@@ -26,6 +26,7 @@ const (
 	OrderService_OpenReturn_FullMethodName             = "/order.v1.OrderService/OpenReturn"
 	OrderService_ReturnGoodsReceived_FullMethodName    = "/order.v1.OrderService/ReturnGoodsReceived"
 	OrderService_OrdersChangedSince_FullMethodName     = "/order.v1.OrderService/OrdersChangedSince"
+	OrderService_GetOrderCallContext_FullMethodName    = "/order.v1.OrderService/GetOrderCallContext"
 )
 
 // OrderServiceClient is the client API for OrderService service.
@@ -39,6 +40,7 @@ type OrderServiceClient interface {
 	OpenReturn(ctx context.Context, in *OpenReturnRequest, opts ...grpc.CallOption) (*OpenReturnResponse, error)
 	ReturnGoodsReceived(ctx context.Context, in *ReturnGoodsReceivedRequest, opts ...grpc.CallOption) (*ReturnGoodsReceivedResponse, error)
 	OrdersChangedSince(ctx context.Context, in *OrdersChangedSinceRequest, opts ...grpc.CallOption) (*OrdersChangedSinceResponse, error)
+	GetOrderCallContext(ctx context.Context, in *GetOrderCallContextRequest, opts ...grpc.CallOption) (*GetOrderCallContextResponse, error)
 }
 
 type orderServiceClient struct {
@@ -119,6 +121,16 @@ func (c *orderServiceClient) OrdersChangedSince(ctx context.Context, in *OrdersC
 	return out, nil
 }
 
+func (c *orderServiceClient) GetOrderCallContext(ctx context.Context, in *GetOrderCallContextRequest, opts ...grpc.CallOption) (*GetOrderCallContextResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetOrderCallContextResponse)
+	err := c.cc.Invoke(ctx, OrderService_GetOrderCallContext_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OrderServiceServer is the server API for OrderService service.
 // All implementations must embed UnimplementedOrderServiceServer
 // for forward compatibility.
@@ -130,6 +142,7 @@ type OrderServiceServer interface {
 	OpenReturn(context.Context, *OpenReturnRequest) (*OpenReturnResponse, error)
 	ReturnGoodsReceived(context.Context, *ReturnGoodsReceivedRequest) (*ReturnGoodsReceivedResponse, error)
 	OrdersChangedSince(context.Context, *OrdersChangedSinceRequest) (*OrdersChangedSinceResponse, error)
+	GetOrderCallContext(context.Context, *GetOrderCallContextRequest) (*GetOrderCallContextResponse, error)
 	mustEmbedUnimplementedOrderServiceServer()
 }
 
@@ -160,6 +173,9 @@ func (UnimplementedOrderServiceServer) ReturnGoodsReceived(context.Context, *Ret
 }
 func (UnimplementedOrderServiceServer) OrdersChangedSince(context.Context, *OrdersChangedSinceRequest) (*OrdersChangedSinceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method OrdersChangedSince not implemented")
+}
+func (UnimplementedOrderServiceServer) GetOrderCallContext(context.Context, *GetOrderCallContextRequest) (*GetOrderCallContextResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetOrderCallContext not implemented")
 }
 func (UnimplementedOrderServiceServer) mustEmbedUnimplementedOrderServiceServer() {}
 func (UnimplementedOrderServiceServer) testEmbeddedByValue()                      {}
@@ -308,6 +324,24 @@ func _OrderService_OrdersChangedSince_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OrderService_GetOrderCallContext_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetOrderCallContextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderServiceServer).GetOrderCallContext(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OrderService_GetOrderCallContext_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderServiceServer).GetOrderCallContext(ctx, req.(*GetOrderCallContextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OrderService_ServiceDesc is the grpc.ServiceDesc for OrderService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -342,6 +376,10 @@ var OrderService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "OrdersChangedSince",
 			Handler:    _OrderService_OrdersChangedSince_Handler,
+		},
+		{
+			MethodName: "GetOrderCallContext",
+			Handler:    _OrderService_GetOrderCallContext_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -65,6 +65,7 @@ func productSchema(gen search.Generation) *api.CollectionSchema {
 			{Name: "merchant_id", Type: "string", Facet: ptr(true), SymbolsToIndex: exactSymbols()},
 			{Name: "title", Type: "string"},
 			{Name: "description", Type: "string", Optional: ptr(true)},
+			{Name: "image_url", Type: "string", Optional: ptr(true), Index: ptr(false)},
 			{
 				Name:           "categories",
 				Type:           "string[]",

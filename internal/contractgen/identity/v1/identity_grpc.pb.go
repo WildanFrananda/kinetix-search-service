@@ -23,6 +23,7 @@ const (
 	IdentityService_GetPrincipal_FullMethodName          = "/identity.v1.IdentityService/GetPrincipal"
 	IdentityService_GetUserProfile_FullMethodName        = "/identity.v1.IdentityService/GetUserProfile"
 	IdentityService_GetMerchantInfo_FullMethodName       = "/identity.v1.IdentityService/GetMerchantInfo"
+	IdentityService_GetCourierStanding_FullMethodName    = "/identity.v1.IdentityService/GetCourierStanding"
 	IdentityService_ValidateToken_FullMethodName         = "/identity.v1.IdentityService/ValidateToken"
 	IdentityService_MerchantsChangedSince_FullMethodName = "/identity.v1.IdentityService/MerchantsChangedSince"
 )
@@ -35,6 +36,7 @@ type IdentityServiceClient interface {
 	GetPrincipal(ctx context.Context, in *GetPrincipalRequest, opts ...grpc.CallOption) (*GetPrincipalResponse, error)
 	GetUserProfile(ctx context.Context, in *GetUserProfileRequest, opts ...grpc.CallOption) (*GetUserProfileResponse, error)
 	GetMerchantInfo(ctx context.Context, in *GetMerchantInfoRequest, opts ...grpc.CallOption) (*GetMerchantInfoResponse, error)
+	GetCourierStanding(ctx context.Context, in *GetCourierStandingRequest, opts ...grpc.CallOption) (*GetCourierStandingResponse, error)
 	ValidateToken(ctx context.Context, in *ValidateTokenRequest, opts ...grpc.CallOption) (*ValidateTokenResponse, error)
 	MerchantsChangedSince(ctx context.Context, in *MerchantsChangedSinceRequest, opts ...grpc.CallOption) (*MerchantsChangedSinceResponse, error)
 }
@@ -87,6 +89,16 @@ func (c *identityServiceClient) GetMerchantInfo(ctx context.Context, in *GetMerc
 	return out, nil
 }
 
+func (c *identityServiceClient) GetCourierStanding(ctx context.Context, in *GetCourierStandingRequest, opts ...grpc.CallOption) (*GetCourierStandingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCourierStandingResponse)
+	err := c.cc.Invoke(ctx, IdentityService_GetCourierStanding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *identityServiceClient) ValidateToken(ctx context.Context, in *ValidateTokenRequest, opts ...grpc.CallOption) (*ValidateTokenResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ValidateTokenResponse)
@@ -115,6 +127,7 @@ type IdentityServiceServer interface {
 	GetPrincipal(context.Context, *GetPrincipalRequest) (*GetPrincipalResponse, error)
 	GetUserProfile(context.Context, *GetUserProfileRequest) (*GetUserProfileResponse, error)
 	GetMerchantInfo(context.Context, *GetMerchantInfoRequest) (*GetMerchantInfoResponse, error)
+	GetCourierStanding(context.Context, *GetCourierStandingRequest) (*GetCourierStandingResponse, error)
 	ValidateToken(context.Context, *ValidateTokenRequest) (*ValidateTokenResponse, error)
 	MerchantsChangedSince(context.Context, *MerchantsChangedSinceRequest) (*MerchantsChangedSinceResponse, error)
 	mustEmbedUnimplementedIdentityServiceServer()
@@ -138,6 +151,9 @@ func (UnimplementedIdentityServiceServer) GetUserProfile(context.Context, *GetUs
 }
 func (UnimplementedIdentityServiceServer) GetMerchantInfo(context.Context, *GetMerchantInfoRequest) (*GetMerchantInfoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMerchantInfo not implemented")
+}
+func (UnimplementedIdentityServiceServer) GetCourierStanding(context.Context, *GetCourierStandingRequest) (*GetCourierStandingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCourierStanding not implemented")
 }
 func (UnimplementedIdentityServiceServer) ValidateToken(context.Context, *ValidateTokenRequest) (*ValidateTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ValidateToken not implemented")
@@ -238,6 +254,24 @@ func _IdentityService_GetMerchantInfo_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _IdentityService_GetCourierStanding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCourierStandingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IdentityServiceServer).GetCourierStanding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IdentityService_GetCourierStanding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IdentityServiceServer).GetCourierStanding(ctx, req.(*GetCourierStandingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _IdentityService_ValidateToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ValidateTokenRequest)
 	if err := dec(in); err != nil {
@@ -296,6 +330,10 @@ var IdentityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMerchantInfo",
 			Handler:    _IdentityService_GetMerchantInfo_Handler,
+		},
+		{
+			MethodName: "GetCourierStanding",
+			Handler:    _IdentityService_GetCourierStanding_Handler,
 		},
 		{
 			MethodName: "ValidateToken",

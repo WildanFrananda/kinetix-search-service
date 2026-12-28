@@ -82,6 +82,7 @@ func ToDoc(p *catalogv1.Product) (search.ProductDoc, error) {
 		MerchantID:  merchant,
 		Title:       p.GetTitle(),
 		Description: p.GetDescription(),
+		ImageURL:    p.GetImageUrl(),
 		Currency:    p.GetPrice().GetCurrency(),
 		PriceMinor:  p.GetPrice().GetAmountMinor(),
 		UpdatedAt:   updatedAt(p),

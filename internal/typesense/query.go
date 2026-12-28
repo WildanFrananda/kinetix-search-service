@@ -70,6 +70,12 @@ func SortFor(collection search.Collection, profile search.RankingProfile) string
 		}
 
 		return "_text_match:desc"
+	case search.RankByPriceDesc:
+		if collection == search.Products {
+			return "price_minor:desc"
+		}
+
+		return "_text_match:desc"
 	case search.RankByRelevance:
 		return "_text_match:desc"
 	default:

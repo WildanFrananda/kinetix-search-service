@@ -30,6 +30,7 @@ const (
 	RankingProfile_RANKING_PROFILE_RELEVANCE   RankingProfile = 1
 	RankingProfile_RANKING_PROFILE_NEWEST      RankingProfile = 2
 	RankingProfile_RANKING_PROFILE_PRICE_ASC   RankingProfile = 3
+	RankingProfile_RANKING_PROFILE_PRICE_DESC  RankingProfile = 4
 )
 
 // Enum value maps for RankingProfile.
@@ -39,12 +40,14 @@ var (
 		1: "RANKING_PROFILE_RELEVANCE",
 		2: "RANKING_PROFILE_NEWEST",
 		3: "RANKING_PROFILE_PRICE_ASC",
+		4: "RANKING_PROFILE_PRICE_DESC",
 	}
 	RankingProfile_value = map[string]int32{
 		"RANKING_PROFILE_UNSPECIFIED": 0,
 		"RANKING_PROFILE_RELEVANCE":   1,
 		"RANKING_PROFILE_NEWEST":      2,
 		"RANKING_PROFILE_PRICE_ASC":   3,
+		"RANKING_PROFILE_PRICE_DESC":  4,
 	}
 )
 
@@ -197,6 +200,8 @@ type ProductHit struct {
 	Categories          []string               `protobuf:"bytes,6,rep,name=categories,proto3" json:"categories,omitempty"`
 	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	Score               float64                `protobuf:"fixed64,8,opt,name=score,proto3" json:"score,omitempty"`
+	ImageUrl            string                 `protobuf:"bytes,9,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	MerchantStoreName   string                 `protobuf:"bytes,10,opt,name=merchant_store_name,json=merchantStoreName,proto3" json:"merchant_store_name,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -285,6 +290,20 @@ func (x *ProductHit) GetScore() float64 {
 		return x.Score
 	}
 	return 0
+}
+
+func (x *ProductHit) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+func (x *ProductHit) GetMerchantStoreName() string {
+	if x != nil {
+		return x.MerchantStoreName
+	}
+	return ""
 }
 
 type FacetValue struct {
@@ -643,7 +662,7 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"\x0findexed_through\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x0eindexedThrough\x12\x1f\n" +
 	"\vage_seconds\x18\x02 \x01(\x03R\n" +
 	"ageSeconds\x12\x14\n" +
-	"\x05stale\x18\x03 \x01(\bR\x05stale\"\xa3\x02\n" +
+	"\x05stale\x18\x03 \x01(\bR\x05stale\"\xf0\x02\n" +
 	"\n" +
 	"ProductHit\x12\x10\n" +
 	"\x03sku\x18\x01 \x01(\tR\x03sku\x122\n" +
@@ -656,7 +675,10 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"categories\x129\n" +
 	"\n" +
 	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x14\n" +
-	"\x05score\x18\b \x01(\x01R\x05score\"8\n" +
+	"\x05score\x18\b \x01(\x01R\x05score\x12\x1b\n" +
+	"\timage_url\x18\t \x01(\tR\bimageUrl\x12.\n" +
+	"\x13merchant_store_name\x18\n" +
+	" \x01(\tR\x11merchantStoreName\"8\n" +
 	"\n" +
 	"FacetValue\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
@@ -681,12 +703,13 @@ const file_search_v1_search_proto_rawDesc = "" +
 	"\x06prefix\x18\x01 \x01(\tR\x06prefix\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\";\n" +
 	"\x17SuggestProductsResponse\x12 \n" +
-	"\vsuggestions\x18\x01 \x03(\tR\vsuggestions*\x8b\x01\n" +
+	"\vsuggestions\x18\x01 \x03(\tR\vsuggestions*\xab\x01\n" +
 	"\x0eRankingProfile\x12\x1f\n" +
 	"\x1bRANKING_PROFILE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19RANKING_PROFILE_RELEVANCE\x10\x01\x12\x1a\n" +
 	"\x16RANKING_PROFILE_NEWEST\x10\x02\x12\x1d\n" +
-	"\x19RANKING_PROFILE_PRICE_ASC\x10\x032\xc0\x01\n" +
+	"\x19RANKING_PROFILE_PRICE_ASC\x10\x03\x12\x1e\n" +
+	"\x1aRANKING_PROFILE_PRICE_DESC\x10\x042\xc0\x01\n" +
 	"\rSearchService\x12U\n" +
 	"\x0eSearchProducts\x12 .search.v1.SearchProductsRequest\x1a!.search.v1.SearchProductsResponse\x12X\n" +
 	"\x0fSuggestProducts\x12!.search.v1.SuggestProductsRequest\x1a\".search.v1.SuggestProductsResponseb\x06proto3"

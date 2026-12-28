@@ -88,6 +88,8 @@ func rankingFrom(profile searchv1.RankingProfile) search.RankingProfile {
 		return search.RankByNewest
 	case searchv1.RankingProfile_RANKING_PROFILE_PRICE_ASC:
 		return search.RankByPriceAsc
+	case searchv1.RankingProfile_RANKING_PROFILE_PRICE_DESC:
+		return search.RankByPriceDesc
 	case searchv1.RankingProfile_RANKING_PROFILE_RELEVANCE, searchv1.RankingProfile_RANKING_PROFILE_UNSPECIFIED:
 		return search.RankByRelevance
 	default:
@@ -107,6 +109,8 @@ func toSearchResponse(results search.Results[search.ProductDoc]) *searchv1.Searc
 			Price:               toMoney(h.Doc),
 			Categories:          h.Doc.Categories,
 			Score:               h.Score,
+			ImageUrl:            h.Doc.ImageURL,
+			MerchantStoreName:   h.Doc.MerchantStoreName,
 		}
 
 		if !h.Doc.UpdatedAt.IsZero() {
